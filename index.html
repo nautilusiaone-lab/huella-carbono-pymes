@@ -1,0 +1,958 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte de Huella de Carbono para PYMEs | Certificación Oficial</title>
+  <meta name="description" content="Calculamos tu huella de carbono con tecnología avanzada. Certificación oficial en 7 días con plan de reducción personalizado. Precios desde $500.">
+  <style>
+    :root {
+      --primary: #2E7D32;
+      --primary-dark: #1B5E20;
+      --primary-light: #4CAF50;
+      --accent: #FF9800;
+      --text: #333333;
+      --text-light: #666666;
+      --background: #F9F9F9;
+      --white: #FFFFFF;
+      --shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--background);
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header */
+    header {
+      background-color: var(--white);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+    
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo-icon {
+      margin-right: 10px;
+      font-size: 28px;
+    }
+    
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    
+    nav ul li {
+      margin-left: 25px;
+    }
+    
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    nav ul li a:hover {
+      color: var(--primary);
+    }
+    
+    .mobile-menu {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    
+    /* Hero Section */
+    .hero {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--white);
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      opacity: 0.9;
+    }
+    
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--white);
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      margin: 5px;
+    }
+    
+    .cta-button:hover {
+      background-color: #F57C00;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    }
+    
+    .whatsapp-button {
+      background-color: #25D366;
+    }
+    
+    .whatsapp-button:hover {
+      background-color: #128C7E;
+    }
+    
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    
+    /* Features Section */
+    .features {
+      padding: 80px 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+    
+    .section-title p {
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .feature-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .feature-icon {
+      font-size: 40px;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: var(--text);
+    }
+    
+    .feature-card p {
+      color: var(--text-light);
+    }
+    
+    /* Process Section */
+    .process {
+      padding: 80px 0;
+      background-color: var(--white);
+    }
+    
+    .process-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 50px;
+      position: relative;
+    }
+    
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--primary-light);
+      z-index: 1;
+    }
+    
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      padding: 0 15px;
+    }
+    
+    .step-number {
+      width: 80px;
+      height: 80px;
+      background-color: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0 auto 20px;
+    }
+    
+    .step h3 {
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+    
+    /* Testimonials */
+    .testimonials {
+      padding: 80px 0;
+    }
+    
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .testimonial-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      color: var(--text-light);
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+    }
+    
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      margin-right: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: bold;
+    }
+    
+    .author-info h4 {
+      margin-bottom: 5px;
+    }
+    
+    .author-info p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    
+    /* Pricing */
+    .pricing {
+      padding: 80px 0;
+      background-color: var(--white);
+    }
+    
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .pricing-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 40px 30px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      border: 2px solid #e0e0e0;
+      transition: all 0.3s;
+    }
+    
+    .pricing-card.featured {
+      border-color: var(--primary);
+      transform: scale(1.05);
+      position: relative;
+    }
+    
+    .featured-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .pricing-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    
+    .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    
+    .price span {
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+    
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+    
+    .pricing-features li {
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+    
+    /* FAQ */
+    .faq {
+      padding: 80px 0;
+    }
+    
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .faq-item {
+      margin-bottom: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .faq-question {
+      padding: 20px;
+      background-color: var(--white);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+    
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s, padding 0.3s;
+    }
+    
+    .faq-answer.active {
+      padding: 20px;
+      max-height: 500px;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--white);
+      text-align: center;
+    }
+    
+    .cta-section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+    
+    .cta-section p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      opacity: 0.9;
+    }
+    
+    /* Footer */
+    footer {
+      background-color: var(--text);
+      color: var(--white);
+      padding: 60px 0 30px;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    
+    .footer-column h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+    
+    .footer-column ul {
+      list-style: none;
+    }
+    
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-column ul li a {
+      color: #cccccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-column ul li a:hover {
+      color: var(--white);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #444444;
+      color: #cccccc;
+      font-size: 0.9rem;
+    }
+    
+    /* WhatsApp Float Button */
+    .whatsapp-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 25px;
+      right: 25px;
+      background-color: #25d366;
+      color: #FFF;
+      border-radius: 50px;
+      text-align: center;
+      font-size: 30px;
+      box-shadow: 2px 2px 3px #999;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    
+    .whatsapp-float:hover {
+      background-color: #128C7E;
+      transform: scale(1.1);
+    }
+    
+    .whatsapp-float i {
+      margin-top: 5px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav ul {
+        margin-top: 20px;
+        flex-direction: column;
+      }
+      
+      nav ul li {
+        margin: 10px 0;
+      }
+      
+      .mobile-menu {
+        display: block;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .process-steps {
+        flex-direction: column;
+      }
+      
+      .process-steps::before {
+        display: none;
+      }
+      
+      .step {
+        margin-bottom: 40px;
+      }
+      
+      .pricing-card.featured {
+        transform: none;
+      }
+      
+      .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .cta-button {
+        width: 100%;
+        max-width: 300px;
+        margin: 5px 0;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/5350600275?text=Hola,%20estoy%20interesado%20en%20el%20servicio%20de%20huella%20de%20carbono" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">
+        <span class="logo-icon">🌱</span>
+        EcoCarbon PYME
+      </div>
+      <div class="mobile-menu">☰</div>
+      <nav>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Tecnología avanzada + Expertos certificados</div>
+      <h1>Calcula tu huella de carbono con precisión y obtén tu certificación oficial</h1>
+      <p>En menos de 7 días, recibe un informe completo con plan de reducción personalizado, listo para auditores y clientes exigentes.</p>
+      <a href="#contacto" class="cta-button">Solicitar análisis gratuito</a>
+      <div class="contact-buttons">
+        <a href="https://wa.me/5350600275?text=Hola,%20estoy%20interesado%20en%20el%20servicio%20de%20huella%20de%20carbono" class="cta-button whatsapp-button" target="_blank">
+          <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+        </a>
+        <a href="mailto:carbonolinkmvp@gmail.com?subject=Consulta%20sobre%20Huella%20de%20Carbono" class="cta-button">
+          <i class="fas fa-envelope"></i> Enviar Email
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="servicios">
+    <div class="container">
+      <div class="section-title">
+        <h2>Ventajas competitivas que nos diferencian</h2>
+        <p>No solo calculamos tu huella, te ayudamos a reducirla y comunicarla efectivamente</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Análisis con IA predictiva</h3>
+          <p>Nuestra tecnología identifica automáticamente patrones de consumo y oportunidades de optimización que otros métodos pasan por alto.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Resultados en 7 días</h3>
+          <p>Proceso optimizado que reduce a la mitad el tiempo de entrega sin sacrificar precisión ni calidad en los resultados.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Plan de reducción personalizado</h3>
+          <p>No solo medimos, te entregamos un plan detallado con acciones específicas para reducir tu huella y ahorrar costos.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Certificación internacional</h3>
+          <p>Tu informe cumple con estándares globales (GHG Protocol, ISO 14064) y es válido para clientes internacionales.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>Benchmarking sectorial</h3>
+          <p>Comparamos tu desempeño con empresas similares para identificar oportunidades de mejora competitiva.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💼</div>
+          <h3>Asesoría continua</h3>
+          <p>Acceso a nuestro equipo de expertos durante 6 meses para implementar las recomendaciones del informe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="process" id="proceso">
+    <div class="container">
+      <div class="section-title">
+        <h2>Proceso simple y transparente</h2>
+        <p>En solo 4 pasos obtendrás tu certificación de huella de carbono</p>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Diagnóstico inicial</h3>
+          <p>Evaluamos tus necesidades y recopilamos datos básicos de tu operación</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Análisis con IA</h3>
+          <p>Nuestro sistema procesa tus datos con algoritmos avanzados</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Validación experta</h3>
+          <p>Nuestros especialistas revisan y validan cada resultado</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Entrega y acompañamiento</h3>
+          <p>Recibes tu informe y plan de acción con soporte continuo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonios">
+    <div class="container">
+      <div class="section-title">
+        <h2>Lo que dicen nuestros clientes</h2>
+        <p>Empresas que ya han certificado su huella de carbono con nosotros</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "El análisis nos permitió identificar ahorros por más de $15,000 anuales en energía. La certificación nos abrió puertas con clientes internacionales exigentes."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">MG</div>
+            <div class="author-info">
+              <h4>María González</h4>
+              <p>Directora de Sostenibilidad, Textiles del Norte</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "En solo 5 días teníamos el informe completo. El plan de reducción fue tan específico que en 3 meses ya habíamos reducido nuestra huella en un 12%."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">CR</div>
+            <div class="author-info">
+              <h4>Carlos Rodríguez</h4>
+              <p>Gerente General, Alimentos Orgánicos S.A.</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "La comparativa con otras empresas de nuestro sector fue reveladora. No solo certificamos, ahora somos más competitivos gracias a las mejoras identificadas."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">LP</div>
+            <div class="author-info">
+              <h4>Laura Pérez</h4>
+              <p>CEO, Tecnología Verde Ltda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="precios">
+    <div class="container">
+      <div class="section-title">
+        <h2>Planes a medida para tu empresa</h2>
+        <p>Selecciona la opción que mejor se adapte a tus necesidades</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Básico</h3>
+          <div class="price">$500<span>/único</span></div>
+          <ul class="pricing-features">
+            <li>Cálculo de huella de carbono</li>
+            <li>Informe ejecutivo básico</li>
+            <li>Certificación oficial</li>
+            <li>Entrega en 10 días</li>
+          </ul>
+          <a href="https://wa.me/5350600275?text=Hola,%20estoy%20interesado%20en%20el%20plan%20Básico%20de%20huella%20de%20carbono" class="cta-button" target="_blank">Solicitar</a>
+        </div>
+        <div class="pricing-card featured">
+          <div class="featured-badge">MÁS POPULAR</div>
+          <h3>Profesional</h3>
+          <div class="price">$900<span>/único</span></div>
+          <ul class="pricing-features">
+            <li>Análisis con IA predictiva</li>
+            <li>Plan de reducción personalizado</li>
+            <li>Benchmarking sectorial</li>
+            <li>Certificación internacional</li>
+            <li>Entrega en 7 días</li>
+            <li>Asesoría 3 meses</li>
+          </ul>
+          <a href="https://wa.me/5350600275?text=Hola,%20estoy%20interesado%20en%20el%20plan%20Profesional%20de%20huella%20de%20carbono" class="cta-button" target="_blank">Solicitar</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Empresarial</h3>
+          <div class="price">$1,500<span>/único</span></div>
+          <ul class="pricing-features">
+            <li>Análisis exhaustivo multisitio</li>
+            <li>Plan estratégico de descarbonización</li>
+            <li>Reportes para stakeholders</li>
+            <li>Certificación premium</li>
+            <li>Entrega en 5 días</li>
+            <li>Asesoría 6 meses + 2 consultorías</li>
+          </ul>
+          <a href="https://wa.me/5350600275?text=Hola,%20estoy%20interesado%20en%20el%20plan%20Empresarial%20de%20huella%20de%20carbono" class="cta-button" target="_blank">Solicitar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>Preguntas frecuentes</h2>
+        <p>Resolvemos tus dudas sobre el proceso de certificación</p>
+      </div>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">
+            ¿Qué datos necesito proporcionar para el cálculo?
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            Necesitamos información sobre consumo energético, combustibles, transporte, residuos y compras. Te proporcionamos una plantilla fácil de completar y podemos ayudarte a recopilar los datos.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            ¿La certificación es reconocida internacionalmente?
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            Sí, nuestros informes cumplen con los estándares GHG Protocol e ISO 14064, ampliamente reconocidos a nivel global. Son válidos para clientes, proveedores y certificaciones internacionales.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            ¿Qué ventajas competitivas obtengo al certificar mi huella?
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            Además de cumplir con requisitos de clientes exigentes, identificarás oportunidades de ahorro, mejorarás tu imagen corporativa, accederás a nuevos mercados y te prepararás para regulaciones futuras.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            ¿Ofrecen acompañamiento después de la entrega del informe?
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            Sí, todos nuestros planes incluyen períodos de asesoría (3 a 6 meses según el plan) para ayudarte a implementar las recomendaciones. También ofrecemos servicios de consultoría adicional para proyectos específicos.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" id="contacto">
+    <div class="container">
+      <h2>Comienza tu transición hacia la sostenibilidad</h2>
+      <p>Solicita una consultoría inicial gratuita para evaluar tu caso específico y recibir una cotización personalizada</p>
+      <div class="contact-buttons">
+        <a href="https://wa.me/5350600275?text=Hola,%20me%20gustaría%20agendar%20una%20consultoría%20gratuita%20sobre%20huella%20de%20carbono" class="cta-button whatsapp-button" target="_blank">
+          <i class="fab fa-whatsapp"></i> Agendar por WhatsApp
+        </a>
+        <a href="mailto:carbonolinkmvp@gmail.com?subject=Agendar%20Consultoría%20Gratuita%20Huella%20de%20Carbono" class="cta-button">
+          <i class="fas fa-envelope"></i> Agendar por Email
+        </a>
+      </div>
+      <div style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+        <p><i class="fas fa-phone"></i> Teléfono: +53 5 060 0275</p>
+        <p><i class="fas fa-envelope"></i> Email: carbonolinkmvp@gmail.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>EcoCarbon PYME</h3>
+          <p>Especialistas en cálculo y certificación de huella de carbono para pequeñas y medianas empresas.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Servicios</h3>
+          <ul>
+            <li><a href="#servicios">Cálculo de huella de carbono</a></li>
+            <li><a href="#servicios">Plan de reducción</a></li>
+            <li><a href="#servicios">Certificación oficial</a></li>
+            <li><a href="#servicios">Consultoría sostenibilidad</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contacto</h3>
+          <ul>
+            <li><i class="fas fa-envelope"></i> carbonolinkmvp@gmail.com</li>
+            <li><i class="fab fa-whatsapp"></i> +53 5 060 0275</li>
+            <li><i class="fas fa-map-marker-alt"></i> Servicio disponible a nivel nacional</li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Aviso legal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 EcoCarbon PYME. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ toggle functionality
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const answer = question.nextElementSibling;
+        answer.classList.toggle('active');
+        
+        // Toggle the + and - icons
+        const icon = question.querySelector('span');
+        icon.textContent = answer.classList.contains('active') ? '-' : '+';
+      });
+    });
+    
+    // Mobile menu functionality
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const nav = document.querySelector('nav');
+    
+    mobileMenu.addEventListener('click', () => {
+      nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          nav.style.display = 'none';
+        }
+      });
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
